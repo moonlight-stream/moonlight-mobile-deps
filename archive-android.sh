@@ -28,6 +28,19 @@ cp openssl/android/armeabi-v7a/libcrypto.a output/openssl/armeabi-v7a
 cp openssl/android/x86/libcrypto.a output/openssl/x86
 cp openssl/android/x86_64/libcrypto.a output/openssl/x86_64
 
+mkdir output/libexpat
+mkdir output/libexpat/include
+mkdir output/libexpat/arm64-v8a
+mkdir output/libexpat/armeabi-v7a
+mkdir output/libexpat/x86
+mkdir output/libexpat/x86_64
+
+cp libexpat/android/arm64-v8a/include/* output/libexpat/include
+cp libexpat/android/arm64-v8a/lib/libexpat.a output/libexpat/arm64-v8a
+cp libexpat/android/armeabi-v7a/lib/libexpat.a output/libexpat/armeabi-v7a
+cp libexpat/android/x86/lib/libexpat.a output/libexpat/x86
+cp libexpat/android/x86_64/lib/libexpat.a output/libexpat/x86_64
+
 pushd output
 zip -r -y ../moonlight-android-deps.zip *
 popd

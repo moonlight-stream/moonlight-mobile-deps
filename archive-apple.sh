@@ -60,6 +60,26 @@ lipo -info output/opus/lib/iOS-Sim/*.a
 lipo -info output/opus/lib/tvOS/*.a
 lipo -info output/opus/lib/tvOS-Sim/*.a
 
+mkdir output/libexpat
+mkdir output/libexpat/lib
+mkdir output/libexpat/lib/iOS
+mkdir output/libexpat/lib/iOS-Sim
+mkdir output/libexpat/lib/tvOS
+mkdir output/libexpat/lib/tvOS-Sim
+
+cp -R build/libexpat_ios_arm64/include output/libexpat/include
+
+lipo build/libexpat_ios_*/lib/libexpat.a -create -o output/libexpat/lib/iOS/libexpat.a
+lipo build/libexpat_ios-simulator_*/lib/libexpat.a -create -o output/libexpat/lib/iOS-Sim/libexpat.a
+
+lipo build/libexpat_tvos_*/lib/libexpat.a -create -o output/libexpat/lib/tvOS/libexpat.a
+lipo build/libexpat_tvos-simulator_*/lib/libexpat.a -create -o output/libexpat/lib/tvOS-Sim/libexpat.a
+
+lipo -info output/libexpat/lib/iOS/*.a
+lipo -info output/libexpat/lib/iOS-Sim/*.a
+lipo -info output/libexpat/lib/tvOS/*.a
+lipo -info output/libexpat/lib/tvOS-Sim/*.a
+
 pushd output
 zip -r -y ../moonlight-apple-deps.zip *
 popd
