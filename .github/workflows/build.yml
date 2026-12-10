@@ -8,6 +8,10 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -42,6 +46,7 @@ jobs:
         with:
           path: moonlight-apple-deps.zip
           archive: false
+          if-no-files-found: error
 
   build-android:
     name: Build Android Dependencies
@@ -74,3 +79,27 @@ jobs:
         with:
           path: moonlight-android-deps.zip
           archive: false
+          if-no-files-found: error
+
+  create_release:
+    name: Create GitHub Release
+    needs: [build-apple, build-android]
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: ./release-assets
+          merge-multiple: true
+          skip-decompress: true
+
+      - name: Release Assets
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Release ${{ github.ref_name }}
+          generate_release_notes: true
+          files: ./release-assets/*
