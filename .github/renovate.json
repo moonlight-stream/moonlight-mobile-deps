@@ -11,7 +11,7 @@
       "defaultRegistryUrlTemplate": "https://raw.githubusercontent.com/wiki/android/ndk/Home.md",
       "format": "plain",
       "transformTemplates": [
-        "($md := $type($) = \"string\" ? $ : $join(releases.version, \"\\n\"); {\"releases\": [$split($md, /\\r?\\n### /)[$contains($, /^NDK r\\d+[a-z]?\\s+\\([^)]*\\bLTS\\b[^)]*\\)/i)].($cl := ($match($, /\\[\\[Changelog\\|([^\\]]+)\\]\\]/, 1).groups)[0]; $merge([{\"version\": ($match($, /ndkVersion\\s+\"(\\d+\\.\\d+\\.\\d+)\"/, 1).groups)[0]}, $cl ? {\"changelogUrl\": \"https://github.com/android/ndk/wiki/\" & $cl} : {}]))[$exists(version)]], \"sourceUrl\": \"https://github.com/android/ndk\", \"homepage\": \"https://developer.android.com/ndk\"})"
+        "($md := $type($) = \"string\" ? $ : $join(releases.version, \"\\n\"); {\"releases\": [$split($md, /\\r?\\n### /)[$contains($, /^NDK r\\d+[a-z]?\\s+\\([^\\)]*\\bLTS\\b[^\\)]*\\)/i)].($cl := ($match($, /\\[\\[Changelog\\|([^\\]]+)\\]\\]/, 1).groups)[0]; $merge([{\"version\": ($match($, /ndkVersion\\s+\"(\\d+\\.\\d+\\.\\d+)\"/, 1).groups)[0]}, $cl ? {\"changelogUrl\": \"https://github.com/android/ndk/wiki/\" & $cl} : {}]))[$exists(version)]], \"sourceUrl\": \"https://github.com/android/ndk\", \"homepage\": \"https://developer.android.com/ndk\"})"
       ]
     }
   },
