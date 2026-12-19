@@ -18,7 +18,7 @@ permissions:
 jobs:
   build-apple:
     name: Build Apple Dependencies
-    runs-on: macos-15
+    runs-on: xcode-27
     env:
       OS_MIN: '12.0'
       OPUS_VERSION: '1.6.1'
