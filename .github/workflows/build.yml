@@ -53,7 +53,7 @@ jobs:
 
   build-android:
     name: Build Android Dependencies
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     env:
       NDK_VER: '30.0.16248370'
     steps:
