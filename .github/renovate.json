@@ -1,0 +1,101 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "git-submodules": {
+    "enabled": true
+  },
+  "customDatasources": {
+    "android-ndk-lts": {
+      "defaultRegistryUrlTemplate": "https://raw.githubusercontent.com/wiki/android/ndk/Home.md",
+      "format": "plain",
+      "transformTemplates": [
+        "($md := $type($) = \"string\" ? $ : $join(releases.version, \"\\n\"); {\"releases\": [$split($md, /\\r?\\n### /)[$contains($, /^NDK r\\d+[a-z]?\\s+\\([^)]*\\bLTS\\b[^)]*\\)/i)].($cl := ($match($, /\\[\\[Changelog\\|([^\\]]+)\\]\\]/, 1).groups)[0]; $merge([{\"version\": ($match($, /ndkVersion\\s+\"(\\d+\\.\\d+\\.\\d+)\"/, 1).groups)[0]}, $cl ? {\"changelogUrl\": \"https://github.com/android/ndk/wiki/\" & $cl} : {}]))[$exists(version)]], \"sourceUrl\": \"https://github.com/android/ndk\", \"homepage\": \"https://developer.android.com/ndk\"})"
+      ]
+    }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update Opus tarball version in GitHub Actions workflow",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/build\\.yml$/"
+      ],
+      "matchStrings": [
+        "OPUS_VERSION:\\s*['\"]?(?<currentValue>\\d+\\.\\d+(?:\\.\\d+)?)['\"]?"
+      ],
+      "depNameTemplate": "opus",
+      "packageNameTemplate": "xiph/opus",
+      "datasourceTemplate": "github-tags",
+      "extractVersionTemplate": "^v(?<version>\\d+\\.\\d+(?:\\.\\d+)?)$",
+      "versioningTemplate": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?$"
+    },
+    {
+      "customType": "regex",
+      "description": "Update Android NDK LTS version in GitHub Actions workflow",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/build\\.yml$/"
+      ],
+      "matchStrings": [
+        "NDK_VER:\\s*['\"]?(?<currentValue>\\d+\\.\\d+\\.\\d+)['\"]?"
+      ],
+      "depNameTemplate": "android-ndk",
+      "datasourceTemplate": "custom.android-ndk-lts",
+      "versioningTemplate": "semver"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "SDL"
+      ],
+      "versioning": "regex:^release-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "FFmpeg"
+      ],
+      "versioning": "regex:^n(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?$"
+    },
+    {
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "opus"
+      ],
+      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?$"
+    },
+    {
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "openssl"
+      ],
+      "versioning": "regex:^openssl-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "libexpat"
+      ],
+      "versioning": "regex:^R_(?<major>\\d+)_(?<minor>\\d+)_(?<patch>\\d+)$"
+    },
+    {
+      "groupName": "opus",
+      "matchDepNames": [
+        "opus"
+      ]
+    }
+  ]
+}

@@ -1,15 +1,20 @@
 [submodule "SDL"]
 	path = SDL
 	url = https://github.com/libsdl-org/SDL.git
+	branch = release-3.4.22
 [submodule "FFmpeg"]
 	path = FFmpeg
 	url = https://github.com/FFmpeg/FFmpeg.git
+	branch = n9.1
 [submodule "opus"]
 	path = opus
 	url = https://github.com/xiph/opus.git
+	branch = v1.6.1
 [submodule "openssl"]
 	path = openssl
 	url = https://github.com/openssl/openssl.git
+	branch = openssl-4.1.1
 [submodule "libexpat"]
 	path = libexpat
 	url = https://github.com/libexpat/libexpat.git
+	branch = R_2_11_0
