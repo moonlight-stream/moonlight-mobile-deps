@@ -52,7 +52,7 @@ jobs:
     name: Build Android Dependencies
     runs-on: ubuntu-24.04
     env:
-      NDK_VER: '29.0.14206865'
+      NDK_VER: '30.0.16248370'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
