@@ -20,7 +20,7 @@ jobs:
     name: Build Apple Dependencies
     runs-on: xcode-27
     env:
-      OS_MIN: '12.0'
+      OS_MIN: '17.0'
       OPUS_VERSION: '1.6.1'
     steps:
       - name: Checkout repository
