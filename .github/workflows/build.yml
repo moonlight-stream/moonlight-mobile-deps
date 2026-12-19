@@ -35,6 +35,9 @@ jobs:
       - name: Create build directory
         run: mkdir build
 
+      - name: Ensure Metal Toolchain is installed
+        run: xcodebuild -showComponent MetalToolchain || xcodebuild -downloadComponent MetalToolchain
+
       - name: Build Apple dependencies
         run: ./build-apple.sh
 
