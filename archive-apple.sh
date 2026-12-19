@@ -80,6 +80,27 @@ lipo -info output/libexpat/lib/iOS-Sim/*.a
 lipo -info output/libexpat/lib/tvOS/*.a
 lipo -info output/libexpat/lib/tvOS-Sim/*.a
 
+mkdir output/openssl
+mkdir output/openssl/lib
+mkdir output/openssl/lib/iOS
+mkdir output/openssl/lib/iOS-Sim
+mkdir output/openssl/lib/tvOS
+mkdir output/openssl/lib/tvOS-Sim
+
+# We only need libcrypto for Moonlight
+cp -R build/openssl_ios_arm64/include output/openssl/include
+
+lipo build/openssl_ios_*/lib/libcrypto.a -create -o output/openssl/lib/iOS/libcrypto.a
+lipo build/openssl_ios-simulator_*/lib/libcrypto.a -create -o output/openssl/lib/iOS-Sim/libcrypto.a
+
+lipo build/openssl_tvos_*/lib/libcrypto.a -create -o output/openssl/lib/tvOS/libcrypto.a
+lipo build/openssl_tvos-simulator_*/lib/libcrypto.a -create -o output/openssl/lib/tvOS-Sim/libcrypto.a
+
+lipo -info output/openssl/lib/iOS/*.a
+lipo -info output/openssl/lib/iOS-Sim/*.a
+lipo -info output/openssl/lib/tvOS/*.a
+lipo -info output/openssl/lib/tvOS-Sim/*.a
+
 pushd output
 zip -r -y ../moonlight-apple-deps.zip *
 popd
