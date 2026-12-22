@@ -87,14 +87,17 @@ mkdir output/openssl/lib/iOS-Sim
 mkdir output/openssl/lib/tvOS
 mkdir output/openssl/lib/tvOS-Sim
 
-# We only need libcrypto for Moonlight
 cp -R build/openssl_ios_arm64/include output/openssl/include
 
 lipo build/openssl_ios_*/lib/libcrypto.a -create -o output/openssl/lib/iOS/libcrypto.a
+lipo build/openssl_ios_*/lib/libssl.a -create -o output/openssl/lib/iOS/libssl.a
 lipo build/openssl_ios-simulator_*/lib/libcrypto.a -create -o output/openssl/lib/iOS-Sim/libcrypto.a
+lipo build/openssl_ios-simulator_*/lib/libssl.a -create -o output/openssl/lib/iOS-Sim/libssl.a
 
 lipo build/openssl_tvos_*/lib/libcrypto.a -create -o output/openssl/lib/tvOS/libcrypto.a
+lipo build/openssl_tvos_*/lib/libssl.a -create -o output/openssl/lib/tvOS/libssl.a
 lipo build/openssl_tvos-simulator_*/lib/libcrypto.a -create -o output/openssl/lib/tvOS-Sim/libcrypto.a
+lipo build/openssl_tvos-simulator_*/lib/libssl.a -create -o output/openssl/lib/tvOS-Sim/libssl.a
 
 lipo -info output/openssl/lib/iOS/*.a
 lipo -info output/openssl/lib/iOS-Sim/*.a

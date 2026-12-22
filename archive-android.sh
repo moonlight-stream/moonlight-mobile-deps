@@ -21,12 +21,11 @@ mkdir output/openssl/armeabi-v7a
 mkdir output/openssl/x86
 mkdir output/openssl/x86_64
 
-# We only need libcrypto for Moonlight
 cp -R openssl/android/include output/openssl/
-cp openssl/android/arm64-v8a/libcrypto.a output/openssl/arm64-v8a
-cp openssl/android/armeabi-v7a/libcrypto.a output/openssl/armeabi-v7a
-cp openssl/android/x86/libcrypto.a output/openssl/x86
-cp openssl/android/x86_64/libcrypto.a output/openssl/x86_64
+cp openssl/android/arm64-v8a/libcrypto.a openssl/android/arm64-v8a/libssl.a output/openssl/arm64-v8a
+cp openssl/android/armeabi-v7a/libcrypto.a openssl/android/armeabi-v7a/libssl.a output/openssl/armeabi-v7a
+cp openssl/android/x86/libcrypto.a openssl/android/x86/libssl.a output/openssl/x86
+cp openssl/android/x86_64/libcrypto.a openssl/android/x86_64/libssl.a output/openssl/x86_64
 
 mkdir output/libexpat
 mkdir output/libexpat/include
