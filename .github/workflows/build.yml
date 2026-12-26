@@ -21,16 +21,12 @@ jobs:
     runs-on: xcode-27
     env:
       OS_MIN: '17.0'
-      OPUS_VERSION: '1.6.1'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
           submodules: recursive
           fetch-depth: 1
-
-      - name: Download Opus source
-        run: curl -LO "https://downloads.xiph.org/releases/opus/opus-${OPUS_VERSION}.tar.gz"
 
       - name: Create build directory
         run: mkdir build

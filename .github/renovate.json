@@ -18,21 +18,6 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Update Opus tarball version in GitHub Actions workflow",
-      "managerFilePatterns": [
-        "/^\\.github/workflows/build\\.yml$/"
-      ],
-      "matchStrings": [
-        "OPUS_VERSION:\\s*['\"]?(?<currentValue>\\d+\\.\\d+(?:\\.\\d+)?)['\"]?"
-      ],
-      "depNameTemplate": "opus",
-      "packageNameTemplate": "xiph/opus",
-      "datasourceTemplate": "github-tags",
-      "extractVersionTemplate": "^v(?<version>\\d+\\.\\d+(?:\\.\\d+)?)$",
-      "versioningTemplate": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?$"
-    },
-    {
-      "customType": "regex",
       "description": "Update Android NDK LTS version in GitHub Actions workflow",
       "managerFilePatterns": [
         "/^\\.github/workflows/build\\.yml$/"
@@ -90,12 +75,6 @@
         "libexpat"
       ],
       "versioning": "regex:^R_(?<major>\\d+)_(?<minor>\\d+)_(?<patch>\\d+)$"
-    },
-    {
-      "groupName": "opus",
-      "matchDepNames": [
-        "opus"
-      ]
     }
   ]
 }
